@@ -1,5 +1,7 @@
 # Rebajas en tu talle
 
+**En vivo:** https://ofertas-ropa.vercel.app
+
 Bot que junta todos los días la ropa y las zapatillas con 30% de descuento o más en tiendas de Argentina, y una web para filtrarlas por talle, tipo de prenda, marca, género y tienda.
 
 ## Usarlo en tu PC
