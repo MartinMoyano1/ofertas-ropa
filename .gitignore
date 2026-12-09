@@ -8,3 +8,7 @@ next-env.d.ts
 *.tsbuildinfo
 .npm-cache/
 data/
+.vercel
+.env*
+!.env.example
+supabase/.temp/

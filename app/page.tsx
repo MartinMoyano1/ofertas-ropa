@@ -13,7 +13,8 @@ let cache: { at: number; data: Promise<Snapshot> } | undefined;
 function snapshot() {
   if (!cache || Date.now() - cache.at > CACHE_MS) {
     const data = loadSnapshot();
-    data.catch(() => (cache = undefined));
+    // No se guarda un error ni una lista vacía: la próxima visita vuelve a consultar.
+    data.then((d) => d.offers.length || (cache = undefined), () => (cache = undefined));
     cache = { at: Date.now(), data };
   }
   return cache.data;
@@ -160,7 +161,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
 
       <main className="ancho">
         {offers.length === 0 ? (
-          <p className="vacio">Todavía no hay ofertas cargadas. Corré <code>npm run bot</code> y volvé a cargar la página.</p>
+          <p className="vacio">Estamos cargando las ofertas. Volvé a entrar en unos minutos.</p>
         ) : (
           <>
             <section aria-label="Talle">
