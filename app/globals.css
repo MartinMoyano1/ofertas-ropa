@@ -1,0 +1,67 @@
+/* La identidad sale del cartel de liquidación: amarillo, tinta y números grandes y angostos. */
+:root {
+  --amarillo: #ffd60a;
+  --tinta: #14171f;
+  --gris: #5b6170;
+  --linea: #d9dce3;
+  --fondo: #ffffff;
+  --verde: #08703f;
+  --rojo: #b3261e;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { font-family: var(--font-body), system-ui, sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.4; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #2150d8; outline-offset: 2px; }
+.ancho { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+.cartel { background: var(--amarillo); padding: 28px 0 24px; }
+.cartel h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 5rem); line-height: 0.92; letter-spacing: -0.01em; }
+.cartel p { margin-top: 10px; font-weight: 500; max-width: 60ch; }
+
+.fila-talles { padding-top: 20px; }
+.fila-talles h2 { font-size: 1rem; margin-bottom: 8px; }
+.talles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.talle { display: grid; place-items: center; min-width: 46px; height: 44px; padding: 0 8px; border: 2px solid var(--linea); border-radius: 6px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.talle:hover { border-color: var(--tinta); }
+.talle[aria-current] { background: var(--tinta); border-color: var(--tinta); color: var(--amarillo); }
+.talles details summary { cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+.talles details[open] { flex-basis: 100%; }
+
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; padding: 20px 0; border-bottom: 2px solid var(--tinta); }
+.filtros label { display: grid; gap: 3px; font-size: 0.85rem; color: var(--gris); }
+.filtros .buscar { grid-column: span 2; }
+.filtros select, .filtros input[type='search'] { width: 100%; height: 42px; padding: 0 10px; border: 1px solid var(--linea); border-radius: 6px; background: var(--fondo); font: inherit; font-size: 1rem; color: var(--tinta); }
+.filtros button, .mas { height: 42px; align-self: end; border: 0; border-radius: 6px; background: var(--tinta); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
+.cuenta { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; font-weight: 500; }
+
+.grilla { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 16px; }
+.oferta a { display: block; text-decoration: none; }
+.foto { position: relative; aspect-ratio: 1; background: #f1f2f4; border-radius: 4px; }
+.foto img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+/* La etiqueta colgante: el único elemento que se sale de la grilla. */
+.etiqueta { position: absolute; left: -6px; bottom: -14px; padding: 4px 12px 4px 22px; background: var(--amarillo); font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; transform: rotate(-4deg); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
+.etiqueta::before { content: ''; position: absolute; left: 10px; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--fondo); }
+.precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-top: 22px; }
+.precio strong { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1; }
+.precio s { color: var(--gris); }
+.oferta h3 { margin: 4px 0; font-size: 1rem; font-weight: 500; text-transform: capitalize; }
+.oferta a:hover h3 { text-decoration: underline; }
+.detalle { font-size: 0.9rem; color: var(--gris); }
+.aviso { margin-top: 6px; font-size: 0.9rem; font-weight: 700; }
+.bueno { color: var(--verde); }
+.malo { color: var(--rojo); }
+
+.mas { display: grid; place-items: center; max-width: 280px; margin: 36px auto 0; text-decoration: none; }
+.vacio { padding: 48px 0; font-size: 1.15rem; }
+footer { padding-top: 48px; padding-bottom: 32px; font-size: 0.85rem; color: var(--gris); }
+
+@media (max-width: 560px) {
+  .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .talle { min-width: 42px; height: 40px; font-size: 1.1rem; }
+  .etiqueta { font-size: 1.5rem; }
+  .precio strong { font-size: 1.45rem; }
+  .oferta h3 { font-size: 0.92rem; }
+}

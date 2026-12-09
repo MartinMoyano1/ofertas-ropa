@@ -1,0 +1,25 @@
+name: Buscar ofertas
+
+on:
+  schedule:
+    - cron: '0 10 * * *' # 07:00 de Argentina
+  workflow_dispatch: # botón para correrlo a mano
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verificar claves
+        run: test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_KEY" || { echo "Faltan los secrets de Supabase"; exit 1; }
+      - run: npm ci
+      - run: npm test
+      - run: npm run bot
